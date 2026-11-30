@@ -45,3 +45,6 @@ echo "IP la plus active : $IP"
 
 # Affiche la page la plus demandée
 echo "Page la plus demandée : $PAGE"
+
+
+#rajouter le closes 
