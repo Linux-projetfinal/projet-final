@@ -1,0 +1,144 @@
+:root {
+    --surface: #d6f1ee;
+    --shallow: #2a9aa8;
+    --twilight: #123a6b;
+    --abyss: #050d1c;
+    --glow: #6df5d4;
+    --ink-light: #08263a;
+    --ink-dark: #e6f4f8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--ink-dark);
+    /* Le fond s'assombrit avec la profondeur */
+    background: linear-gradient(
+        to bottom,
+        var(--surface) 0%,
+        var(--shallow) 18%,
+        var(--twilight) 50%,
+        var(--abyss) 85%
+    );
+}
+
+h1, h2, h3 {
+    font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.1;
+}
+
+/* ---------- Titre ---------- */
+.hero {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 7rem 1.5rem 5rem;
+    color: var(--ink-light);
+}
+
+.hero h1 {
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.hero p {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+}
+
+/* ---------- Zones ---------- */
+.zone {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem;
+}
+
+.zone h2 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+}
+
+/* La profondeur est une vraie donnée : on la rend lisible */
+.depth {
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.1rem;
+    opacity: 0.85;
+}
+
+.zone-intro {
+    max-width: 38rem;
+    margin-top: 1rem;
+}
+
+.zone-surface { color: var(--ink-light); }
+.zone-twilight, .zone-abyss { color: var(--ink-dark); }
+
+/* ---------- Animaux ---------- */
+.animals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 2.5rem 2rem;
+    margin-top: 2.5rem;
+}
+
+.animal {
+    padding-left: 1.1rem;
+    border-left: 3px solid currentColor;
+}
+
+.zone-surface .animal { border-color: var(--twilight); }
+.zone-twilight .animal { border-color: #5fb3d9; }
+.zone-abyss .animal { border-color: var(--glow); }
+
+.animal .emoji {
+    display: block;
+    font-size: 2.6rem;
+    line-height: 1;
+    margin-bottom: 0.6rem;
+}
+
+.animal h3 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+}
+
+/* ---------- Baudroie : le seul élément animé ---------- */
+.animal-star h3 { color: var(--glow); }
+
+.lure {
+    filter: drop-shadow(0 0 0 var(--glow));
+    animation: lueur 3s ease-in-out infinite;
+}
+
+@keyframes lueur {
+    0%, 100% { filter: drop-shadow(0 0 2px var(--glow)); }
+    50%      { filter: drop-shadow(0 0 16px var(--glow)); }
+}
+
+/* ---------- Pied de page ---------- */
+footer {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+    color: var(--ink-dark);
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* ---------- Accessibilité ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .lure { animation: none; filter: drop-shadow(0 0 8px var(--glow)); }
+}
