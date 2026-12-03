@@ -1,8 +1,5 @@
-# Image de départ : Apache + PHP 8.4 (sert aussi du HTML seul)
-FROM php:8.4-apache
+# 1. Partir de l'image légère officielle de Nginx
+FROM nginx:alpine
 
-# Copie uniquement le contenu du dossier site/ dans le dossier publié par Apache
-COPY site/ /var/www/html/
-
-# Documente le port 80 sur lequel Apache écoute
-EXPOSE 80
+# 2. Copier les fichiers du site dans le dossier web de Nginx
+COPY site/ /usr/share/nginx/html
