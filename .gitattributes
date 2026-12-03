@@ -1,0 +1,3 @@
+# Force les fins de ligne Unix (LF) sur les scripts et le Dockerfile, même sous Windows
+*.sh text eol=lf
+Dockerfile text eol=lf
