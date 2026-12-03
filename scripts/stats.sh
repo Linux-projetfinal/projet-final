@@ -11,8 +11,8 @@ if ! docker inspect "$CONTENEUR" > /dev/null 2>&1; then
     exit 1
 fi
 
-# Lit le journal du conteneur (les messages de démarrage d'Apache sont écartés)
-LOGS=$(docker logs "$CONTENEUR" 2>/dev/null)
+# Lit le journal d'accès HTTP du conteneur (écarte les logs système/démarrage de Nginx)
+LOGS=$(docker logs "$CONTENEUR" 2>/dev/null | grep -E '^[0-9a-fA-F.:]+ - ' || true)
 
 # Vérifie que le journal n'est pas vide (-z : chaîne vide)
 if [ -z "$LOGS" ]; then
@@ -26,7 +26,7 @@ fi
 REQUETES=$(echo "$LOGS" | wc -l)
 
 # Compte les erreurs 404 : le champ 9 est le code de réponse
-ERREURS=$(echo "$LOGS" | cut -d' ' -f9 | grep -c '^404$')
+ERREURS=$(echo "$LOGS" | cut -d' ' -f9 | grep -c '^404$' || true)
 
 # Trouve l'IP la plus active : champ 1, comptée, triée, première ligne, puis on garde l'IP
 IP=$(echo "$LOGS" | cut -d' ' -f1 | sort | uniq -c | sort -rn | head -1 | awk '{print $2}')
@@ -45,6 +45,3 @@ echo "IP la plus active : $IP"
 
 # Affiche la page la plus demandée
 echo "Page la plus demandée : $PAGE"
-
-
-#rajouter le closes 
