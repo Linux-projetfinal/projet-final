@@ -11,13 +11,41 @@
 </head>
 <body>
 
-    <header class="hero">
+    <div class="ocean-bubbles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="lamp-overlay" aria-hidden="true"></div>
+
+    <nav class="hud" aria-label="Tableau de bord de plongée">
+        <div class="hud-meter" aria-live="polite">
+            <span class="hud-label">Profondeur</span>
+            <strong id="depth-value">0 m</strong>
+            <span class="hud-pressure" id="pressure-value">1 bar</span>
+        </div>
+
+        <div class="hud-links">
+            <a href="#zone-surface" data-zone="zone-surface" class="is-active">0–200 m</a>
+            <a href="#zone-twilight" data-zone="zone-twilight">200–1 000 m</a>
+            <a href="#zone-abyss" data-zone="zone-abyss">1 000 m+</a>
+        </div>
+
+        <button type="button" id="lamp-toggle" class="lamp-btn" aria-pressed="false" title="Allumer la lampe du sous-marin">
+            <span aria-hidden="true">🔦</span>
+            <span>Lampe</span>
+        </button>
+    </nav>
+
+    <header class="hero" id="top">
+        <p class="hero-kicker">Expédition bathymétrique</p>
         <h1>Descente en eaux profondes</h1>
-        <p>Plus on s'enfonce, moins il y a de lumière, et plus les animaux sont étranges. Faites défiler pour plonger.</p>
+        <p>Plus on s'enfonce, moins il y a de lumière, et plus les animaux sont étranges. Faites défiler pour plonger ou cliquez sur un palier.</p>
+        <div class="hero-actions">
+            <a href="#zone-surface" class="btn-dive">Commencer la plongée <span aria-hidden="true">↓</span></a>
+        </div>
     </header>
 
     <main>
-        <section class="zone zone-surface" aria-labelledby="z1">
+        <section class="zone zone-surface" id="zone-surface" aria-labelledby="z1">
             <h2 id="z1">Zone ensoleillée <span class="depth">0 à 200 m</span></h2>
             <p class="zone-intro">La lumière arrive jusqu'ici. C'est là que vivent les coraux, les tortues et la plupart des poissons que l'on connaît.</p>
             <div class="animals">
@@ -25,21 +53,45 @@
                     <span class="emoji" aria-hidden="true">🐠</span>
                     <h3>Poisson-clown</h3>
                     <p>Il vit entre les tentacules d'une anémone de mer, dont le venin ne le blesse pas. Profondeur habituelle : 1 à 15 m.</p>
+                    <details class="animal-more">
+                        <summary>Fiche d'observation</summary>
+                        <ul>
+                            <li><strong>Taille :</strong> 8 à 11 cm</li>
+                            <li><strong>Habitat :</strong> Récifs coralliens chauds</li>
+                            <li><strong>Particularité :</strong> Une couche de mucus sur sa peau le protège des piqûres de l'anémone.</li>
+                        </ul>
+                    </details>
                 </article>
                 <article class="animal">
                     <span class="emoji" aria-hidden="true">🐢</span>
                     <h3>Tortue verte</h3>
                     <p>Elle remonte respirer à la surface et peut parcourir des milliers de kilomètres entre ses zones de ponte et de nourrissage.</p>
+                    <details class="animal-more">
+                        <summary>Fiche d'observation</summary>
+                        <ul>
+                            <li><strong>Taille :</strong> 1 à 1,2 m</li>
+                            <li><strong>Apnée :</strong> Jusqu'à plusieurs heures au repos</li>
+                            <li><strong>Particularité :</strong> Elle retrouve grâce au champ magnétique terrestre la plage où elle est née.</li>
+                        </ul>
+                    </details>
                 </article>
                 <article class="animal">
                     <span class="emoji" aria-hidden="true">🦈</span>
                     <h3>Requin-baleine</h3>
                     <p>Le plus grand poisson du monde se nourrit en filtrant le plancton. Il est inoffensif pour l'humain.</p>
+                    <details class="animal-more">
+                        <summary>Fiche d'observation</summary>
+                        <ul>
+                            <li><strong>Taille :</strong> 10 à 14 m en moyenne</li>
+                            <li><strong>Régime :</strong> Plancton et petits poissons</li>
+                            <li><strong>Particularité :</strong> Ses motifs de taches blanches sont uniques à chaque individu, comme une empreinte digitale.</li>
+                        </ul>
+                    </details>
                 </article>
             </div>
         </section>
 
-        <section class="zone zone-twilight" aria-labelledby="z2">
+        <section class="zone zone-twilight" id="zone-twilight" aria-labelledby="z2">
             <h2 id="z2">Zone crépusculaire <span class="depth">200 à 1 000 m</span></h2>
             <p class="zone-intro">Il ne reste qu'une faible lueur bleue. Certains animaux fabriquent leur propre lumière.</p>
             <div class="animals">
@@ -47,16 +99,32 @@
                     <span class="emoji" aria-hidden="true">🦑</span>
                     <h3>Calmar géant</h3>
                     <p>Il peut dépasser 10 m de long et possède les plus grands yeux du règne animal, adaptés à la pénombre.</p>
+                    <details class="animal-more">
+                        <summary>Fiche d'observation</summary>
+                        <ul>
+                            <li><strong>Taille :</strong> Jusqu'à 13 m</li>
+                            <li><strong>Diamètre de l'œil :</strong> Environ 25 cm</li>
+                            <li><strong>Particularité :</strong> Ses yeux géants lui permettent de repérer l'ombre d'un cachalot dans la quasi-obscurité.</li>
+                        </ul>
+                    </details>
                 </article>
                 <article class="animal">
                     <span class="emoji" aria-hidden="true">🐋</span>
                     <h3>Cachalot</h3>
                     <p>Il plonge à plus de 1 000 m en apnée pour chasser les calmars, puis remonte respirer.</p>
+                    <details class="animal-more">
+                        <summary>Fiche d'observation</summary>
+                        <ul>
+                            <li><strong>Plongée max :</strong> Plus de 2 000 m</li>
+                            <li><strong>Durée d'apnée :</strong> Jusqu'à 90 minutes</li>
+                            <li><strong>Particularité :</strong> Il utilise des clics d'écholocalisation puissants pour repérer ses proies dans le noir.</li>
+                        </ul>
+                    </details>
                 </article>
             </div>
         </section>
 
-        <section class="zone zone-abyss" aria-labelledby="z3">
+        <section class="zone zone-abyss" id="zone-abyss" aria-labelledby="z3">
             <h2 id="z3">Zone abyssale <span class="depth">plus de 1 000 m</span></h2>
             <p class="zone-intro">Obscurité totale, froid et forte pression. Ici, la seule lumière est celle que produisent les animaux eux-mêmes.</p>
             <div class="animals">
@@ -64,19 +132,159 @@
                     <span class="emoji lure" aria-hidden="true">🐟</span>
                     <h3>Baudroie abyssale</h3>
                     <p>Une excroissance lumineuse au bout de son front attire les proies dans l'obscurité, juste devant sa bouche.</p>
+                    <details class="animal-more">
+                        <summary>Fiche d'observation</summary>
+                        <ul>
+                            <li><strong>Profondeur :</strong> 1 000 à 3 000 m</li>
+                            <li><strong>Lumière :</strong> Bactéries bioluminescentes symbiotiques</li>
+                            <li><strong>Particularité :</strong> Son estomac extensible lui permet d'avaler des proies presque aussi grandes qu'elle.</li>
+                        </ul>
+                    </details>
                 </article>
                 <article class="animal">
                     <span class="emoji" aria-hidden="true">🦀</span>
                     <h3>Crabe des profondeurs</h3>
                     <p>Il se nourrit des restes d'animaux qui coulent depuis la surface.</p>
+                    <details class="animal-more">
+                        <summary>Fiche d'observation</summary>
+                        <ul>
+                            <li><strong>Température :</strong> 2 à 4 °C</li>
+                            <li><strong>Alimentation :</strong> « Neige marine » et carcasses</li>
+                            <li><strong>Particularité :</strong> Certains crabes des sources hydrothermales abritent des bactéries sur leurs pinces pour se nourrir.</li>
+                        </ul>
+                    </details>
                 </article>
+            </div>
+        </section>
+
+        <section class="zone quiz-section" aria-labelledby="quiz-title">
+            <h2 id="quiz-title">Carnet de plongée <span class="depth">Mini-quiz</span></h2>
+            <p class="zone-intro">Vérifiez ce que vous avez retenu de votre descente dans les abysses.</p>
+
+            <div class="quiz-box" id="quiz-box">
+                <div class="quiz-item" data-answer="1">
+                    <p class="quiz-question">1. À partir de quelle profondeur la lumière du soleil disparaît-elle presque totalement ?</p>
+                    <div class="quiz-options">
+                        <button type="button" data-choice="0">50 m</button>
+                        <button type="button" data-choice="1">1 000 m</button>
+                        <button type="button" data-choice="2">5 000 m</button>
+                    </div>
+                    <p class="quiz-feedback" aria-live="polite"></p>
+                </div>
+
+                <div class="quiz-item" data-answer="2">
+                    <p class="quiz-question">2. Quel animal possède les plus grands yeux du règne animal ?</p>
+                    <div class="quiz-options">
+                        <button type="button" data-choice="0">Le requin-baleine</button>
+                        <button type="button" data-choice="1">La baudroie abyssale</button>
+                        <button type="button" data-choice="2">Le calmar géant</button>
+                    </div>
+                    <p class="quiz-feedback" aria-live="polite"></p>
+                </div>
+
+                <div class="quiz-item" data-answer="0">
+                    <p class="quiz-question">3. Comment la baudroie abyssale attire-t-elle ses proies dans le noir ?</p>
+                    <div class="quiz-options">
+                        <button type="button" data-choice="0">Avec un leurre bioluminescent</button>
+                        <button type="button" data-choice="1">En remontant près des coraux</button>
+                        <button type="button" data-choice="2">En creusant dans le sable</button>
+                    </div>
+                    <p class="quiz-feedback" aria-live="polite"></p>
+                </div>
+
+                <p class="quiz-score" id="quiz-score" aria-live="polite">Score : 0 / 3</p>
             </div>
         </section>
     </main>
 
     <footer>
         <p>Océan Atlantique, Pacifique, Indien : un seul océan, un seul fond à protéger.</p>
+        <a href="#top" class="btn-surface">↑ Remonter à la surface</a>
     </footer>
+
+    <script>
+        (function () {
+            const depthEl = document.getElementById("depth-value");
+            const pressureEl = document.getElementById("pressure-value");
+            const navLinks = document.querySelectorAll(".hud-links a");
+            const sections = ["zone-surface", "zone-twilight", "zone-abyss"].map(function (id) {
+                return document.getElementById(id);
+            });
+
+            function updateDepth() {
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+                const depth = Math.round(ratio * 4000);
+                const pressure = Math.round(1 + depth / 10);
+
+                depthEl.textContent = depth.toLocaleString("fr-FR") + " m";
+                pressureEl.textContent = pressure.toLocaleString("fr-FR") + " bars";
+
+                let activeId = "zone-surface";
+                const triggerY = window.scrollY + window.innerHeight * 0.35;
+                for (let i = 0; i < sections.length; i++) {
+                    if (sections[i] && sections[i].offsetTop <= triggerY) {
+                        activeId = sections[i].id;
+                    }
+                }
+                navLinks.forEach(function (link) {
+                    link.classList.toggle("is-active", link.dataset.zone === activeId);
+                });
+            }
+
+            window.addEventListener("scroll", updateDepth, { passive: true });
+            window.addEventListener("resize", updateDepth);
+            updateDepth();
+
+            // Lampe du submersible qui suit le curseur
+            const lampBtn = document.getElementById("lamp-toggle");
+            lampBtn.addEventListener("click", function () {
+                const active = document.body.classList.toggle("lamp-on");
+                lampBtn.setAttribute("aria-pressed", String(active));
+            });
+
+            window.addEventListener("pointermove", function (e) {
+                if (!document.body.classList.contains("lamp-on")) return;
+                document.documentElement.style.setProperty("--mx", e.clientX + "px");
+                document.documentElement.style.setProperty("--my", e.clientY + "px");
+            }, { passive: true });
+
+            // Mini-quiz interactif
+            const quizItems = document.querySelectorAll(".quiz-item");
+            const scoreEl = document.getElementById("quiz-score");
+            let score = 0;
+
+            quizItems.forEach(function (item) {
+                const expected = item.dataset.answer;
+                const feedback = item.querySelector(".quiz-feedback");
+                const buttons = item.querySelectorAll("button[data-choice]");
+
+                buttons.forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        if (item.dataset.answered === "true") return;
+                        item.dataset.answered = "true";
+
+                        const chosen = btn.dataset.choice;
+                        buttons.forEach(function (b) { b.disabled = true; });
+
+                        if (chosen === expected) {
+                            score++;
+                            btn.classList.add("is-correct");
+                            feedback.textContent = "Bonne réponse !";
+                            feedback.className = "quiz-feedback is-correct";
+                        } else {
+                            btn.classList.add("is-wrong");
+                            buttons[Number(expected)].classList.add("is-correct");
+                            feedback.textContent = "Pas tout à fait — la bonne réponse est surlignée en vert.";
+                            feedback.className = "quiz-feedback is-wrong";
+                        }
+
+                        scoreEl.textContent = "Score : " + score + " / " + quizItems.length;
+                    });
+                });
+            });
+        })();
+    </script>
 
 </body>
 </html>
