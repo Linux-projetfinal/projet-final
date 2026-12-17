@@ -4,5 +4,6 @@
 # Scripts de déploiement : ils tournent sur le serveur, pas dans le conteneur
 scripts/
 
-# Documentation
+# Documentation et captures du README
 README.md
+docs/

@@ -118,6 +118,12 @@ Utilisation :
 ./scripts/deploy.sh
 ```
 
+![Déploiement avec deploy.sh et vérification docker ps](docs/Capture%20d%27%C3%A9cran%202026-12-17%20212117.png)
+
+Vérification HTTP sur le port `8081` :
+
+![Vérification curl sur http://localhost:8081](docs/Capture%20d%27%C3%A9cran%202026-12-17%20212303.png)
+
 ### `scripts/stats.sh`
 
 Analyse les journaux d'accès HTTP du conteneur Nginx (prend le nom du conteneur en argument, ou `site` par défaut) :
@@ -136,6 +142,8 @@ Utilisation :
 ./scripts/stats.sh        # Analyse le conteneur "site"
 ./scripts/stats.sh mon_conteneur
 ```
+
+![Exemple de sortie du script stats.sh](docs/image.png)
 
 ---
 

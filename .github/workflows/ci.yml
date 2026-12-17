@@ -1,0 +1,41 @@
+name: CI - Vérification du projet
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    name: Vérifier les scripts, Docker et le site
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Vérifier la syntaxe Bash et ShellCheck
+        run: |
+          bash -n scripts/deploy.sh
+          bash -n scripts/stats.sh
+          shellcheck scripts/deploy.sh scripts/stats.sh
+
+      - name: Vérifier les droits d'exécution des scripts
+        run: |
+          test -x scripts/deploy.sh
+          test -x scripts/stats.sh
+
+      - name: Construire et tester le conteneur Docker
+        run: |
+          docker build -t projet-final .
+          docker run -d --name site -p 8081:80 projet-final
+          sleep 2
+          curl -sf http://localhost:8081 | grep -q "Descente en eaux profondes"
+          ./scripts/stats.sh
+
+      - name: Nettoyer le conteneur de test
+        if: always()
+        run: docker rm -f site 2>/dev/null || true
